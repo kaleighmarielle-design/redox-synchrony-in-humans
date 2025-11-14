@@ -1,0 +1,21 @@
+# Ignore raw and processed large data files
+data_raw/
+data_processed/
+
+# Ignore large archives
+*.gct
+*.gct.gz
+*.tsv
+*.tsv.gz
+*.zip
+*.tar
+*.tar.gz
+
+# Ignore matplotlib cache
+mplconfig/
+
+# Ignore any accidental large dumps
+*.npy
+*.npz
+*.h5
+*.csv
