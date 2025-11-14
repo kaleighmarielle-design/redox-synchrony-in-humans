@@ -42,12 +42,35 @@ is intended to be executed as:
 ```bash
 pip install -r requirements.txt
 
+# 1–3. Prepare each data source
 python scripts/01_prepare_gtex.py
 python scripts/02_prepare_hpa.py
 python scripts/03_prepare_reactome.py
+
+# 4. Merge GTEx + HPA + Reactome into unified long-format table
 python scripts/04_merge_resources.py
+
+# 5. Compute coherence for each subsystem
 python scripts/05_compute_subsystem_coherence.py
+
+# 6. Compute early-stage RHI values
 python scripts/06_compute_rhi_v1.py
+
+# 7. Compute final per-tissue RHI (orthogonalized subsystem PCA)
+python scripts/07_compute_tissue_level_rhi.py
+
+# 8. Compute global RHI (bootstrap + permutation tests)
+python scripts/08_compute_global_rhi_v1.py \
+    --bootstraps 500 \
+    --permutations 1000 \
+    --shrink-alpha 0.1 \
+    --seed 1337
+
+# 9–11. Generate figures
+python scripts/09_plot_tissue_correlation_heatmap.py
+python scripts/10_plot_subsystem_coherence_bars.py
+python scripts/11_plot_tissue_rhi_ranking.py
+
 ```
 
 At this stage, the scripts in `scripts/` are placeholders and are meant to be
